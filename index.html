@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>個人履歷 — 邱復棠</title>
+  <meta name="description" content="個人履歷範例 — 包含基本資料、技能、經歷與聯絡資訊" />
+
+  <style>
+    /* --- Reset & base --- */
+    :root{
+      --accent:#1f6feb;
+      --muted:#f3f4f6;
+      --card-bg:#ffffff;
+      --text:#222;
+      --radius:10px;
+      --shadow: 0 6px 18px rgba(31,41,55,0.08);
+      font-family: "Noto Sans TC", "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background: linear-gradient(180deg, #fbfdff 0%, #f7fbff 100%);
+      color:var(--text);
+      line-height:1.5;
+      padding:24px;
+    }
+    a{color:var(--accent);text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* --- Page container --- */
+    .page{
+      max-width:1100px;
+      margin:0 auto;
+      background:transparent;
+    }
+
+    header.site-header{
+      text-align:center;
+      margin-bottom:18px;
+    }
+    header.site-header h1{
+      display:inline-block;
+      padding:12px 28px;
+      border:2px solid #dfe7f7;
+      border-radius:12px;
+      background:rgba(255,255,255,0.8);
+      font-size:20px;
+      letter-spacing:1px;
+      box-shadow:var(--shadow);
+    }
+
+
+    /* --- Layout grid --- */
+    .layout{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* --- Left column (aside) --- */
+    aside.profile{
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .photo-wrap{
+      display:flex;
+      justify-content:center;
+    }
+    .photo{
+      width:150px; /* 頭像容器尺寸 */
+      height:150px;
+      border-radius:50%; /* 圓形 */
+      overflow:hidden; /* 裁切圖片 */
+      border:3px solid #fff;
+      box-shadow:0 6px 18px rgba(31,41,55,0.12), inset 0 0 0 4px #e8eefc;
+      background:var(--muted);
+      margin-bottom:15px;
+    }
+    /* 確保圖片在圓形容器內完美顯示和裁切 */
+    .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .name{
+      text-align:center;
+      margin-top:6px;
+    }
+    .name h2{
+      font-size:20px;
+      margin-bottom:6px;
+    }
+    .tagline{
+      display:block;
+      text-align:center;
+      font-style:italic;
+      color:#555;
+      font-size:14px;
+      background:linear-gradient(90deg, rgba(31,111,235,0.06), rgba(31,111,235,0.02));
+      padding:6px 10px;
+      border-radius:8px;
+    }
+
+    .basic-info{
+      background:#fbfbff;
+      padding:10px;
+      border-radius:8px;
+      font-size:14px;
+    }
+    .basic-info p{margin-bottom:8px; color:#333}
+
+    .education{
+      padding:10px;
+      border-radius:8px;
+      background:#fff;
+      border:1px solid #eee;
+      font-size:14px;
+    }
+
+    .achievements{
+      margin-top:6px;
+      background:#fff;
+      border:1px dashed #e6eefb;
+      padding:10px;
+      border-radius:8px;
+      min-height:320px; /* 長欄 */
+      overflow:auto;
+    }
+    .achievements h3{
+      font-size:15px;margin-bottom:8px;color:#1a3766;
+    }
+    .achievement-item{
+      margin-bottom:12px;
+      padding:8px;
+      border-radius:6px;
+      background:linear-gradient(180deg, #fff, #fbfdff);
+      border:1px solid #f0f6ff;
+    }
+    .achievement-item time{display:block;font-size:12px;color:#667; margin-bottom:6px}
+
+    /* --- Right column (main) --- */
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .card{
+      background:var(--card-bg);
+      padding:14px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:1px solid #eef5ff;
+    }
+
+    .experience .title{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:8px;
+      background:linear-gradient(90deg,#fff,#f7fbff);
+      border:1px solid #e0eafc;
+      font-weight:600;
+    }
+    .experience-list{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap:12px;
+    }
+    .exp{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      border-radius:8px;
+      padding:10px;
+      border:1px solid #f0f6ff;
+      background:linear-gradient(180deg,#fff,#fcfeff);
+    }
+    .exp img{width:120px;height:80px;object-fit:cover;border-radius:6px}
+    .exp .exp-content h4{margin-bottom:6px;font-size:16px}
+    .exp .exp-content p{font-size:14px;color:#333}
+
+    /* --- Skills --- */
+    .skills .title{
+      display:block;
+      text-align:center;
+      font-weight:600;
+      margin-bottom:10px;
+    }
+    .skill-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .skill-item .skill-name{width:110px;font-size:14px}
+    .skill-bar{
+      flex:1;
+      height:12px;
+      background:#eef6ff;
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid #eef6ff;
+    }
+    .skill-fill{
+      height:100%;
+      width:60%;
+      background:linear-gradient(90deg,var(--accent), #4aa3ff);
+      border-radius:8px;
+      transition:width 0.8s cubic-bezier(.2,.8,.2,1);
+    }
+    /* hover effect (加分項目) */
+    /* 說明：下面是使用 CSS transition 讓技能條在滑鼠進入 .skills 時動畫填滿 */
+    .skills:hover .skill-fill{width:90%}
+
+    /* --- Contact --- */
+    .contacts ul{list-style:none; padding-left:10px}
+    .contacts li{margin-bottom:8px; display:flex; gap:8px; align-items:center}
+    .contacts .icon{width:20px; height:20px; display:inline-block; border-radius:4px; background:#eef6ff; text-align:center; line-height:20px; font-size:12px}
+
+    /* --- Footer --- */
+    footer{
+      margin-top:20px;
+      text-align:center;
+      color:#556;
+      font-size:13px;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width:900px){
+      .layout{grid-template-columns: 1fr; padding:0}
+      aside.profile{order:0}
+      main{order:1}
+      .photo{width:160px;height:160px}
+      .achievements{min-height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header" role="banner">
+      <h1>專業編程，讓概念精準運行</h1>
+    </header>
+
+    <div class="layout">
+      <aside class="profile" role="complementary" aria-label="個人基本資訊">
+        <div class="photo-wrap">
+          <div class="photo" aria-hidden="false">
+            <img src="C:\Users\User\Desktop\11344239\assets\photo.png.png" alt="邱復棠個人照片">
+          </div>
+        </div>
+
+        <div class="name">
+          <h2>邱復棠</h2>
+          <span class="tagline">2006.04.13</span>
+        </div>
+
+        <section class="basic-info" aria-label="個人介紹">
+          <h3 style="font-size:15px;margin-bottom:8px;color:#1a3766">個人簡介</h3>
+          <p>
+            我是中原大學資管系的在校生，興趣是運動、玩桌遊，擅長團隊合作與時間規劃，會簡單的Python、JavaScript。
+            我的個性樂觀、溫和，與他人相處流暢自在。
+            
+          </p>
+        </section>
+
+        <section class="education" aria-label="學歷">
+          <h3 style="font-size:15px;color:#1a3766;margin-bottom:8px">學歷</h3>
+          <p>國立中壢商業高級中等學校 商業經營科</p>
+          <p>私立中原大學 資訊管理學系(就讀中)</p>
+        </section>
+
+        <section class="achievements" aria-label="經歷與成就">
+          <h3>經歷 / 成就</h3>
+
+          <div class="achievement-item">
+            <strong>擔任 高中桌球社社長</strong>
+            <time>2022-2023</time>
+          </div>
+
+          <div class="achievement-item">
+            <strong>現任 中原大學春暉社社員</strong>
+            <time>2024-2025</time>
+          </div>
+
+          <div class="achievement-item">
+            <strong>考取 電腦軟體應用 丙級</strong>
+            <time>2022</time>
+          </div>
+
+          <div class="achievement-item">
+            <strong>考取 會計事務-資訊 丙級</strong>
+            <time>2022</time>
+          </div>
+
+           <div class="achievement-item">
+            <strong>考取 會計事務-人工記帳  丙級</strong>
+            <time>2022</time>
+          </div>
+
+        </section>
+      </aside>
+
+      <main role="main">
+
+        <section class="card experience" aria-label="工作經驗">
+          <span class="title">活動經驗</span>
+          <div class="experience-list">
+            <article class="exp" aria-labelledby="exp1-title">
+              <img src="C:\Users\User\Desktop\11344239\assets\IMG_2150.jpg" alt="專案圖示 1">
+              <div class="exp-content">
+                <h4 id="exp1-title">在高中擔任桌球社社長</h4>
+                <p>
+                  在高二時我被選為桌球社社長，當時令我覺得雜事繁重，不但原本就需要花時間來應付課業，
+                  沒想到又多添加一份職務要處理。但我也因此學到管理群體的能力，不但要管理幹部們與其配合完善，更要讓社員們都能夠遵照你的意見處事。這個職務真的讓我學習到非常多。
+                </p>
+              </div>
+            </article>
+
+            <article class="exp" aria-labelledby="exp2-title">
+              <img src="C:\Users\User\Desktop\11344239\assets\IMG_0685.jpg" alt="專案圖示 2">
+              <div class="exp-content">
+                <h4 id="exp2-title">蚵間海岸淨灘活動</h4>
+                <p>
+                  大一在管理學課程中，我與組員們一起到新屋區蚵間海岸巡護隊參與淨灘，活動主要目的是清理海灘垃圾，改善海岸環境，
+                  並提升社會對海洋保育的重視程度。當時去的那天還是颱風天，漲潮漲的非常大，因此我們打掃一段時間後就被安排休息了。我也因為這個活動了解環境保育的重要性，人人都應該保護好地球。
+                </p>
+                <p style="margin-top:6px"><a href="https://www.canva.com/design/DAGWIVW-sYY/iPaOcREpQVaIjdyP7lbnLw/edit?utm_content=DAGWIVW-sYY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener">專案成果</a></p>
+              </div>
+            </article>
+
+            <article class="exp" aria-labelledby="exp3-title">
+                <img src="C:\Users\User\Desktop\11344239\assets\IMG_5378.PNG" alt="專案圖示 3">
+                <div class="exp-content">
+                <h4 id="exp3-title">參與113學年度中原大學英文專題播報比賽</h4>
+                <p>
+                  大一時我與組員參加了英文專題播報比賽，我們花了非常多的時間準備影片，主題是要介紹自己的系所，我負責講解關於本校系所與其他學校的差別，
+                  雖然最後沒有得到好的名次或是佳作，但在這次的主題探討中我們對於自己的系所又有了更深度的瞭解，也更適應團隊合作。
+                </p>
+                 <p style="margin-top:6px"><a href="https://www.canva.com/design/DAGUj3AK924/QzEyCz8d_6AB1spLk2Cf0g/edit?utm_content=DAGUj3AK924&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener">專案成果</a></p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <section class="card skills" aria-label="技能">
+          <div class="title">技能</div>
+
+          <div style="margin-top:10px">
+            <div class="skill-item">
+              <div class="skill-name">Python</div>
+              <div class="skill-bar" aria-hidden="true">
+                <div class="skill-fill" style="width:75%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-name">JavaScript</div>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width:70%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-name">Html/CSS</div>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width:65%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-name"> 其他</div>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width:50%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card contacts" aria-label="聯絡資訊">
+          <h3 style="margin-bottom:10px">聯絡方式</h3>
+          <ul>
+            <li><span class="icon"></span> Email: <a href="https://mail.google.com/mail/u/0/#inbox">frank950413@email.com</a></li>
+            <li><span class="icon">IG</span> Instagram: <a href="https://www.instagram.com/fu.tang413?igsh=N2M5N2Y0NzZkeTQ4&utm_source=qr
+                                                            " target="_blank" rel="noopener">fu.tang413</a></li>
+            <li><span class="icon">FB</span> Facebook: <a href="https://www.facebook.com/qiu.fu.tang.301460" target="_blank" rel="noopener">邱復棠</a></li>
+            <li><span class="icon">P</span> Phone: <a href="https://whocall.cc/" target="_blank" rel="noopener">0916-666-746</a></li>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      <div>© 2025 邱復棠 </div>
+    </footer>
+  </div>
+</body>
+</html>

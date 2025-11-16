@@ -1,0 +1,232 @@
+/* --- Reset & base --- */
+:root{
+  --accent:#1f6feb;
+  --muted:#f3f4f6;
+  --card-bg:#ffffff;
+  --text:#222;
+  --radius:10px;
+  --shadow: 0 6px 18px rgba(31,41,55,0.08);
+  font-family: "Noto Sans TC", "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background: linear-gradient(180deg, #fbfdff 0%, #f7fbff 100%);
+  color:var(--text);
+  line-height:1.5;
+  padding:24px;
+}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+
+/* --- Page container --- */
+.page{
+  max-width:1100px;
+  margin:0 auto;
+  background:transparent;
+}
+
+header.site-header{
+  text-align:center;
+  margin-bottom:18px;
+}
+header.site-header h1{
+  display:inline-block;
+  padding:12px 28px;
+  border:2px solid #dfe7f7;
+  border-radius:12px;
+  background:rgba(255,255,255,0.8);
+  font-size:20px;
+  letter-spacing:1px;
+  box-shadow:var(--shadow);
+}
+
+
+/* --- Layout grid --- */
+.layout{
+  display:grid;
+  grid-template-columns: 320px 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+/* --- Left column (aside) --- */
+aside.profile{
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.photo-wrap{
+  display:flex;
+  justify-content:center;
+}
+.photo{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  overflow:hidden;
+  border:3px solid #fff;
+  box-shadow:0 6px 18px rgba(31,41,55,0.12), inset 0 0 0 4px #e8eefc;
+  background:var(--muted);
+  margin-bottom:15px;
+}
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 關鍵：確保圖片填滿容器並保持比例，裁剪多餘部分 */
+}
+.name{
+  text-align:center;
+  margin-top:6px;
+}
+.name h2{
+  font-size:20px;
+  margin-bottom:6px;
+}
+.tagline{
+  display:block;
+  text-align:center;
+  font-style:italic;
+  color:#555;
+  font-size:14px;
+  background:linear-gradient(90deg, rgba(31,111,235,0.06), rgba(31,111,235,0.02));
+  padding:6px 10px;
+  border-radius:8px;
+}
+
+.basic-info{
+  background:#fbfbff;
+  padding:10px;
+  border-radius:8px;
+  font-size:14px;
+}
+.basic-info p{margin-bottom:8px; color:#333}
+
+.education{
+  padding:10px;
+  border-radius:8px;
+  background:#fff;
+  border:1px solid #eee;
+  font-size:14px;
+}
+
+.achievements{
+  margin-top:6px;
+  background:#fff;
+  border:1px dashed #e6eefb;
+  padding:10px;
+  border-radius:8px;
+  min-height:320px; /* 長欄 */
+  overflow:auto;
+}
+.achievements h3{
+  font-size:15px;margin-bottom:8px;color:#1a3766;
+}
+.achievement-item{
+  margin-bottom:12px;
+  padding:8px;
+  border-radius:6px;
+  background:linear-gradient(180deg, #fff, #fbfdff);
+  border:1px solid #f0f6ff;
+}
+.achievement-item time{display:block;font-size:12px;color:#667; margin-bottom:6px}
+
+/* --- Right column (main) --- */
+main{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.card{
+  background:var(--card-bg);
+  padding:14px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid #eef5ff;
+}
+
+.experience .title{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:8px;
+  background:linear-gradient(90deg,#fff,#f7fbff);
+  border:1px solid #e0eafc;
+  font-weight:600;
+}
+.experience-list{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap:12px;
+}
+.exp{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  border-radius:8px;
+  padding:10px;
+  border:1px solid #f0f6ff;
+  background:linear-gradient(180deg,#fff,#fcfeff);
+}
+.exp img{width:120px;height:80px;object-fit:cover;border-radius:6px}
+.exp .exp-content h4{margin-bottom:6px;font-size:16px}
+.exp .exp-content p{font-size:14px;color:#333}
+
+/* --- Skills --- */
+.skills .title{
+  display:block;
+  text-align:center;
+  font-weight:600;
+  margin-bottom:10px;
+}
+.skill-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+.skill-item .skill-name{width:110px;font-size:14px}
+.skill-bar{
+  flex:1;
+  height:12px;
+  background:#eef6ff;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid #eef6ff;
+}
+.skill-fill{
+  height:100%;
+  width:60%;
+  background:linear-gradient(90deg,var(--accent), #4aa3ff);
+  border-radius:8px;
+  transition:width 0.8s cubic-bezier(.2,.8,.2,1);
+}
+/* hover effect (加分項目) */
+/* 說明：下面是使用 CSS transition 讓技能條在滑鼠進入 .skills 時動畫填滿 */
+.skills:hover .skill-fill{width:90%}
+
+/* --- Contact --- */
+.contacts ul{list-style:none; padding-left:10px}
+.contacts li{margin-bottom:8px; display:flex; gap:8px; align-items:center}
+.contacts .icon{width:20px; height:20px; display:inline-block; border-radius:4px; background:#eef6ff; text-align:center; line-height:20px; font-size:12px}
+
+/* --- Footer --- */
+footer{
+  margin-top:20px;
+  text-align:center;
+  color:#556;
+  font-size:13px;
+}
+
+/* --- Responsive --- */
+@media (max-width:900px){
+  .layout{grid-template-columns: 1fr; padding:0}
+  aside.profile{order:0}
+  main{order:1}
+  .photo{width:160px;height:160px}
+  .achievements{min-height:260px}
+}
+
